@@ -1,0 +1,293 @@
+{
+ "as_of": "2026-11-29",
+ "sources": [
+  {
+   "name": "Tax Foundation, State Individual Income Tax Rates and Brackets, 2026",
+   "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/"
+  },
+  {
+   "name": "Tax Foundation, State and Local Sales Tax Rates, Midyear 2026",
+   "url": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/"
+  },
+  {
+   "name": "Tax Foundation effective property tax rates (2024 data), via Rocket Mortgage, Oct 2026",
+   "url": "https://www.rocketmortgage.com/learn/property-taxes-by-state"
+  },
+  {
+   "name": "Tax Foundation, Estate and Inheritance Taxes by State (as of Oct 1, 2026)",
+   "url": "https://taxfoundation.org/data/all/state/estate-inheritance-tax/"
+  },
+  {
+   "name": "AARP, Which States Tax Social Security Benefits? (2026)",
+   "url": "https://www.aarp.org/retirement/social-security/questions-answers/which-states-do-not-tax-social-security-benefits.html"
+  },
+  {
+   "name": "Ballotpedia, Minimum wage increases in 2026",
+   "url": "https://ballotpedia.org/Minimum_wage_increases_in_2026"
+  },
+  {
+   "name": "Mercer, State paid family and medical leave contributions and benefits (Oct 2026)",
+   "url": "https://www.mercer.com/insights/law-and-policy/state-paid-family-and-medical-leave-contributions-and-benefits/"
+  },
+  {
+   "name": "National Right to Work Committee count (Sept 2026); Virginia repeal bill SB 32 died Feb 2026",
+   "url": "https://legiscan.com/VA/text/SB32/2026"
+  },
+  {
+   "name": "National Apartment Association, Rent Control Outlook",
+   "url": "https://naahq.org/news/naas-rent-control-outlook-fall-2025"
+  },
+  {
+   "name": "Pew Research Center / NCSL marijuana legalization status (May 2026); no changes on the Nov 2026 ballot",
+   "url": "https://www.pewresearch.org/chart/nearly-half-of-states-have-legalized-recreational-marijuana-use/"
+  },
+  {
+   "name": "KFF, Abortion in the United States Dashboard (as of Nov 16, 2026)",
+   "url": "https://www.kff.org/womens-health-policy/dashboard/abortion-in-the-u-s-dashboard/"
+  },
+  {
+   "name": "USCCA, Which States Allow Constitutional Carry? (2026)",
+   "url": "https://www.usconcealedcarry.com/resources/terminology/constitutional-carry/"
+  },
+  {
+   "name": "FindLaw, Divorce Residency Requirements by State",
+   "url": "https://www.findlaw.com/family/divorce/divorce-process/divorce-residence-FAQ.html"
+  },
+  {
+   "name": "Hello Divorce, Divorce waiting periods by state (May 2026)",
+   "url": "https://hellodivorce.com/divorce-waiting-periods-by-state/"
+  },
+  {
+   "name": "FindLaw, Fault vs. No-Fault Divorce; LegalZoom and Gavel lists of true no-fault states",
+   "url": "https://www.findlaw.com/family/divorce/divorce-process/divorce-fault.html"
+  },
+  {
+   "name": "LegalZoom, Community Property State; Lathrop GPM on the Kansas Community Property Trust Act (July 2026)",
+   "url": "https://www.legalzoom.com/business-glossary/community-property-state"
+  },
+  {
+   "name": "ABA Family Law Quarterly, Child Custody chart (2025), updated with 2025-26 laws in AL, MS, OK and WY",
+   "url": "https://www.americanbar.org/groups/family_law/resources/family-law-50-states/2025-child-custody/"
+  }
+ ],
+ "columns": [
+  {
+   "key": "inc",
+   "group": "Taxes",
+   "label": "Top income tax rate",
+   "type": "num",
+   "fmt": "pct",
+   "sub": [
+    "incStruct",
+    "incNote"
+   ],
+   "src": 0,
+   "note": "Highest marginal state rate on wages. Nine states tax no wage income."
+  },
+  {
+   "key": "sales",
+   "group": "Taxes",
+   "label": "Sales tax (state + avg local)",
+   "type": "num",
+   "fmt": "pct",
+   "src": 1,
+   "note": "State rate plus the population-weighted average local rate, July 1, 2026."
+  },
+  {
+   "key": "prop",
+   "group": "Taxes",
+   "label": "Property tax rate",
+   "type": "num",
+   "fmt": "pct",
+   "src": 2,
+   "note": "Property tax paid as a share of home value, statewide. Bills depend on your county and town. No DC figure in this source."
+  },
+  {
+   "key": "estate",
+   "group": "Taxes",
+   "label": "Estate / inheritance tax",
+   "type": "cat",
+   "order": [
+    "None",
+    "Inheritance tax",
+    "Estate tax",
+    "Both"
+   ],
+   "src": 3,
+   "note": "State taxes due at death, on top of the federal estate tax.",
+   "catKey": "estateCat"
+  },
+  {
+   "key": "ss",
+   "group": "Taxes",
+   "label": "Social Security taxed",
+   "type": "cat",
+   "order": [
+    "Not taxed",
+    "Taxed (with exemptions)"
+   ],
+   "src": 4,
+   "note": "Eight states tax some residents' benefits, usually only above an income threshold."
+  },
+  {
+   "key": "mw",
+   "group": "Work",
+   "label": "Minimum wage",
+   "type": "num",
+   "fmt": "usd2",
+   "sub": [
+    "mwNote"
+   ],
+   "src": 5,
+   "note": "Statewide hourly minimum in 2026. Many cities set higher rates."
+  },
+  {
+   "key": "pfl",
+   "group": "Work",
+   "label": "Paid family leave",
+   "type": "cat",
+   "order": [
+    "No state program",
+    "Enacted, starts later",
+    "Yes"
+   ],
+   "src": 6,
+   "note": "State-run paid family and medical leave insurance."
+  },
+  {
+   "key": "rtw",
+   "group": "Work",
+   "label": "Right-to-work law",
+   "type": "cat",
+   "order": [
+    "No",
+    "Yes"
+   ],
+   "src": 7,
+   "note": "Whether union contracts can require workers to pay fees as a condition of a job (\"Yes\" means they cannot)."
+  },
+  {
+   "key": "rent",
+   "group": "Housing",
+   "label": "Rent control",
+   "type": "cat",
+   "order": [
+    "No statewide cap",
+    "Local rent control",
+    "Statewide cap"
+   ],
+   "src": 8,
+   "note": "Limits on rent increases. Most states without a cap also ban cities from adopting one."
+  },
+  {
+   "key": "mj",
+   "group": "Personal",
+   "label": "Marijuana",
+   "type": "cat",
+   "order": [
+    "Not legal (CBD/low-THC at most)",
+    "Medical only",
+    "Recreational + medical"
+   ],
+   "src": 9,
+   "note": "State law only. Marijuana remains federally illegal for recreational use."
+  },
+  {
+   "key": "ab",
+   "group": "Personal",
+   "label": "Abortion",
+   "type": "cat",
+   "order": [
+    "Banned (limited exceptions)",
+    "Limit at ~6 weeks",
+    "Limit at 12 weeks",
+    "Limit at 15–22 weeks",
+    "Legal until about viability",
+    "No gestational limit"
+   ],
+   "src": 10,
+   "note": "Most restrictive law in effect, per KFF. Exceptions vary by state."
+  },
+  {
+   "key": "pc",
+   "group": "Personal",
+   "label": "Carry handgun without permit",
+   "type": "cat",
+   "order": [
+    "Permit required",
+    "Yes"
+   ],
+   "src": 11,
+   "note": "Whether adults may carry a handgun without a state permit. Age minimums and location limits vary."
+  },
+  {
+   "key": "grounds",
+   "group": "Family",
+   "label": "Divorce grounds",
+   "type": "cat",
+   "order": [
+    "Fault or no-fault",
+    "No-fault only"
+   ],
+   "sub": [
+    "groundsNote"
+   ],
+   "src": 14,
+   "note": "Every state allows no-fault divorce. Elsewhere you can also allege fault, which can affect alimony or property."
+  },
+  {
+   "key": "mprop",
+   "group": "Family",
+   "label": "Property split in divorce",
+   "type": "cat",
+   "order": [
+    "Equitable distribution",
+    "Equitable (opt-in community trust)",
+    "Community property"
+   ],
+   "src": 15,
+   "note": "Community property states treat most assets earned during marriage as owned 50/50; others divide what a judge finds fair."
+  },
+  {
+   "key": "res",
+   "group": "Family",
+   "label": "Residency to file for divorce",
+   "type": "num",
+   "fmt": "days_res",
+   "sub": [
+    "resNote"
+   ],
+   "src": 12,
+   "note": "How long one spouse must live in the state before filing for divorce."
+  },
+  {
+   "key": "wait",
+   "group": "Family",
+   "label": "Minimum divorce wait / separation",
+   "type": "num",
+   "fmt": "days_wait",
+   "sub": [
+    "waitNote"
+   ],
+   "src": 13,
+   "note": "Shortest time to a final divorce (no children unless noted). Contested cases take far longer."
+  },
+  {
+   "key": "cust",
+   "group": "Family",
+   "label": "Custody starting point",
+   "type": "cat",
+   "order": [
+    "No presumption (best interests)",
+    "Joint custody if parents agree",
+    "Joint custody presumed",
+    "Equal parenting time presumed"
+   ],
+   "sub": [
+    "custNote"
+   ],
+   "src": 16,
+   "note": "What a judge presumes before hearing evidence. Every presumption can be rebutted; all states decide by the child's best interests."
+  }
+ ]
+}
