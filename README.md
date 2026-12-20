@@ -1,5 +1,7 @@
 # Where should I move?
 
+**Live app: https://state-move-compare.streamlit.app/**
+
 A Streamlit app for comparing U.S. states before a move. It puts two things side by side:
 
 - **Cost of living from the U.S. Census Bureau.** The app pulls American Community Survey (ACS) 5-year data live from the Census API: electricity, gas, and water/sewer bills, rent, owner costs with a mortgage, home values, property taxes, income, affordability ratios, and a housing cost index. It covers every state, with county-level maps inside any state.
@@ -28,36 +30,6 @@ A Streamlit app for comparing U.S. states before a move. It puts two things side
 | Sources | Where every number comes from, plus caveats |
 
 Pick your shortlist in the sidebar on either page. It carries over when you switch pages.
-
-## Run it locally
-
-```bash
-git clone <this repo>
-cd state-move-compare
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-The first load takes about 30 to 60 seconds while it downloads Census data. After that it's cached for 24 hours.
-
-### Census API key (required)
-
-The Census API now requires a free key. Without one it returns a "Missing Key" page instead of data, and the app shows only the law comparison.
-
-1. Request a key at https://api.census.gov/data/key_signup.html, then click the activation link in the email.
-2. Create `.streamlit/secrets.toml` in the project folder with this line:
-   ```toml
-   CENSUS_API_KEY = "paste-your-key-here"
-   ```
-   You can also set a `CENSUS_API_KEY` environment variable instead. `secrets.toml` is in `.gitignore`, so the key won't be committed.
-3. Restart the app.
-
-## Deploy free on Streamlit Community Cloud
-
-1. Go to https://share.streamlit.io and sign in with GitHub.
-2. Click **Create app**, pick this repo, and set the main file to `app.py`.
-3. Under **Advanced settings → Secrets**, add `CENSUS_API_KEY = "your-key"`.
 
 ## Project layout
 

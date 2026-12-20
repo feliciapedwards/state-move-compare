@@ -25,10 +25,11 @@ with st.sidebar:
 # ---------- Summary figures ----------
 states_only = laws[laws["id"] != "DC"]
 m = st.columns(4)
-m[0].metric("States that tax no wage income", int((states_only["inc"] == 0).sum()))
-m[1].metric("States at the $7.25 federal minimum wage", int((states_only["mw"] == 7.25).sum()))
-m[2].metric("Paid family leave programs", f"{int((states_only['pfl'] == 'Yes').sum())} states + DC")
-m[3].metric("Estate or inheritance tax", f"{int((states_only['estateCat'] != 'None').sum())} states + DC")
+m[0].metric("No wage income tax", int((states_only["inc"] == 0).sum()), help="States with no tax on wages")
+m[1].metric("$7.25 minimum wage", int((states_only["mw"] == 7.25).sum()), help="States using the federal minimum")
+m[2].metric("Paid family leave", int((states_only["pfl"] == "Yes").sum()), help="States with a program, plus DC")
+m[3].metric("Estate/inheritance tax", int((states_only["estateCat"] != "None").sum()), help="States with one, plus DC")
+st.caption("Number of states. Washington, DC also has paid family leave and an estate tax.")
 
 # ---------- Tile map ----------
 options = {f"{c['group']} · {c['label']}": c for c in COLS}

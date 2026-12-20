@@ -158,7 +158,7 @@ def outline_shortlist(fig):
 
 with tab_map:
     opts = metric_options()
-    choice = st.selectbox("Colour the map by", list(opts), index=0)
+    choice = st.selectbox("Color the map by", list(opts), index=0)
     kind, key = opts[choice]
     d = df.copy()
     if kind == "cost":
