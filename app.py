@@ -23,7 +23,7 @@ COUNTY_GEOJSON = "https://raw.githubusercontent.com/plotly/datasets/master/geojs
 RAMP = ["#e3f1ee", "#b5dbd3", "#7fc0b4", "#4a9f92", "#257a6e", "#0e5248"]
 HIGHLIGHT = "#f2b705"
 
-st.set_page_config(page_title="Where should I move?", page_icon="🧭", layout="wide")
+st.set_page_config(page_title="Where should I move?", layout="wide")
 
 # ---------- Cost-of-living metric catalogue (from the Census) ----------
 COSTS = {
@@ -155,7 +155,7 @@ def cost_rank(key, sid):
 
 
 # ---------- Header and sidebar ----------
-st.title("🧭 Where should I move?")
+st.title("Where should I move?")
 st.caption(f"Compare 17 state laws and Census cost-of-living data for all 50 states and DC. "
            f"Laws current as of {meta['as_of']}. This is general information, not legal or tax advice.")
 
@@ -184,7 +184,7 @@ if costs is not None and shortlist:
         col.caption(f"Rent {fmt('usd', row['gross_rent_mo'])}/mo · Owner {fmt('usd', row['owner_cost_mortgage_mo'])}/mo")
 
 tab_map, tab_cmp, tab_all, tab_cty, tab_about = st.tabs(
-    ["🗺️ Map", "⚖️ Compare", "📋 All states", "🏘️ Counties", "ℹ️ Sources"])
+    ["Map", "Compare", "All states", "Counties", "Sources"])
 
 
 # ---------- Map ----------

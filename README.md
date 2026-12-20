@@ -1,4 +1,4 @@
-# 🧭 Where should I move?
+# Where should I move?
 
 A Streamlit app for comparing U.S. states before a move. It puts two things side by side:
 
@@ -14,11 +14,11 @@ A Streamlit app for comparing U.S. states before a move. It puts two things side
 
 | Tab | What it does |
 |---|---|
-| 🗺️ Map | Color the U.S. by any cost metric or law. States on your shortlist are outlined in gold. |
-| ⚖️ Compare | Your shortlist side by side, with national ranks, utility and housing cost charts, and housing costs as a share of *your* income |
-| 📋 All states | Sortable and searchable table, filtered by topic, downloadable as CSV |
-| 🏘️ Counties | County-level cost map and table for any state |
-| ℹ️ Sources | Where every number comes from, plus caveats |
+| Map | Color the U.S. by any cost metric or law. States on your shortlist are outlined in gold. |
+| Compare | Your shortlist side by side, with national ranks, utility and housing cost charts, and housing costs as a share of *your* income |
+| All states | Sortable and searchable table, filtered by topic, downloadable as CSV |
+| Counties | County-level cost map and table for any state |
+| Sources | Where every number comes from, plus caveats |
 
 ## Run it locally
 
