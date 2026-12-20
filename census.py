@@ -4,7 +4,7 @@ Works for states (all at once) or for the counties inside one state. Utility cos
 published by the ACS only as dollar brackets, so their medians are estimated by linear
 interpolation inside the bracket that holds the middle household.
 
-An API key is optional: https://api.census.gov/data/key_signup.html
+The Census API requires a free key: https://api.census.gov/data/key_signup.html
 """
 from __future__ import annotations
 
@@ -42,8 +42,29 @@ MEDIANS = {
 UTILITIES = {"electricity_mo": "B25132", "gas_mo": "B25133", "water_sewer_mo": "B25134"}
 
 
+KEY_SIGNUP = "https://api.census.gov/data/key_signup.html"
+
+
 class CensusError(RuntimeError):
     pass
+
+
+class MissingKeyError(CensusError):
+    """The Census API refused the request because no (valid) API key was sent."""
+
+
+def _json(r):
+    """Parse a Census API response, turning its HTML error pages into clear errors."""
+    try:
+        return r.json()
+    except ValueError:
+        text = r.text or ""
+        if "Missing Key" in text:
+            raise MissingKeyError(f"The Census API requires a free API key. Get one at {KEY_SIGNUP}.") from None
+        if "Invalid Key" in text:
+            raise MissingKeyError(f"The Census API rejected the API key. Check it, or request a new one at {KEY_SIGNUP}. "
+                                  "New keys must be activated from the email link first.") from None
+        raise CensusError(f"The Census API returned something other than data: {text[:200]}") from None
 
 
 def _params(extra: dict, api_key: str | None) -> dict:
@@ -79,7 +100,7 @@ def census_get(variables, year: int, geo: str = "state", state_fips: str | None 
                         params=_params({"get": ",".join(["NAME"] + chunk), **geo_params}, api_key), timeout=180)
         if r.status_code != 200:
             raise CensusError(f"Census API error {r.status_code}: {r.text[:300]}")
-        rows = r.json()
+        rows = _json(r)
         frames.append(pd.DataFrame(rows[1:], columns=rows[0]))
     df = frames[0]
     keys = [c for c in df.columns if c in ("NAME", "state", "county")]
@@ -96,9 +117,9 @@ def group_meta(table: str, year: int, dataset: str = DATASET, session=requests):
     """Variable labels and table concept for one ACS table, read from the API."""
     r = session.get(f"{BASE}/{year}/{dataset}/groups/{table}.json", timeout=60)
     r.raise_for_status()
-    meta = r.json()["variables"]
+    meta = _json(r)["variables"]
     est = {k: v for k, v in meta.items() if k.startswith(table + "_") and k.endswith("E")}
-    concept = next(iter(est.values())).get("concept", "") if est else ""
+    concept = (next(iter(est.values())).get("concept") or "") if est else ""
     return {k: v["label"] for k, v in est.items()}, concept
 
 

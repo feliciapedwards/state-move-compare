@@ -74,6 +74,8 @@ laws, meta = load_laws()
 LAWCOLS = {c["key"]: c for c in meta["columns"]}
 SOURCES = meta["sources"]
 costs, acs_year, cost_source, cost_error = state_costs(_api_key())
+if costs is None:
+    state_costs.clear()  # don't keep a failed download cached; retry on the next run
 
 df = laws.copy()
 if costs is not None:
@@ -109,7 +111,19 @@ with st.sidebar:
     else:
         st.error("Couldn't load Census data, so only the law comparison is available.")
         st.caption(cost_error[:300] if cost_error else "")
-    st.caption("Optional: add a free Census API key as `CENSUS_API_KEY` in Streamlit secrets for higher rate limits.")
+    if not _api_key():
+        st.caption("No Census API key found. Add `CENSUS_API_KEY` to `.streamlit/secrets.toml`.")
+
+if costs is None:
+    with st.expander("How to fix: add a free Census API key", expanded=True):
+        st.markdown(
+            f"The Census Bureau's API needs a free key to send data.\n\n"
+            f"1. Request a key at {census.KEY_SIGNUP} and click the activation link in the email they send.\n"
+            "2. In the app folder, create a file named `.streamlit/secrets.toml` containing:\n"
+            "   ```toml\n   CENSUS_API_KEY = \"paste-your-key-here\"\n   ```\n"
+            "3. Stop the app (Ctrl+C) and start it again with `streamlit run app.py`.\n\n"
+            "On Streamlit Community Cloud, add the same line under **Settings > Secrets** instead.\n\n"
+            f"Error details: `{(cost_error or '')[:200]}`")
 
 if costs is not None and shortlist:
     cols = st.columns(len(shortlist))

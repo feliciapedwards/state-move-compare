@@ -91,3 +91,18 @@ def test_load_counties():
     df, _ = census.load_costs("county", state_fips="48", year=2024, session=FakeAPI())
     assert list(df["fips"]) == ["48453", "48201"]
     assert "id" not in df
+
+
+class KeylessAPI(FakeAPI):
+    def get(self, url, params=None, timeout=None):
+        if params and "get" in params:
+            r = Resp(None)
+            r.text = "<html><head><title>Missing Key</title></head></html>"
+            r.json = lambda: (_ for _ in ()).throw(ValueError("not json"))
+            return r
+        return super().get(url, params, timeout)
+
+
+def test_missing_key_is_reported_clearly():
+    with pytest.raises(census.MissingKeyError, match="requires a free API key"):
+        census.load_costs("state", year=2024, session=KeylessAPI())
