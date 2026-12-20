@@ -10,15 +10,24 @@ A Streamlit app for comparing U.S. states before a move. It puts two things side
   - **Personal:** marijuana, abortion, permitless carry
   - **Family:** divorce grounds, marital property, divorce residency and waiting periods, custody presumptions
 
-## Features
+## Pages
+
+**State laws at a glance** (opens first)
+- Summary figures, plus a tile map of all 50 states and DC that you can color by any of the 17 laws
+- Shortlist comparison, grouped by Taxes, Work, Housing, Personal and Family
+- Full table of every law for every state, sortable, searchable and downloadable as CSV
+
+**Cost of living and laws**
 
 | Tab | What it does |
 |---|---|
 | Map | Color the U.S. by any cost metric or law. States on your shortlist are outlined in gold. |
 | Compare | Your shortlist side by side, with national ranks, utility and housing cost charts, and housing costs as a share of *your* income |
-| All states | Sortable and searchable table, filtered by topic, downloadable as CSV |
+| All states | Sortable and searchable table, filtered by topic |
 | Counties | County-level cost map and table for any state |
 | Sources | Where every number comes from, plus caveats |
+
+Pick your shortlist in the sidebar on either page. It carries over when you switch pages.
 
 ## Run it locally
 
@@ -48,7 +57,10 @@ The app works without a key for light use. For higher limits, get a free key at 
 ## Project layout
 
 ```
-app.py                       Streamlit app
+app.py                       Entry point and page navigation
+views/laws.py                State laws at a glance page
+views/explorer.py            Cost of living and laws page
+lawdata.py                   Shared law data loading, formatting and color scales
 census.py                    Census API client and cost calculations
 data/state_laws.csv          The 17 laws for 50 states + DC
 data/law_columns.json        Labels, categories, notes and sources for each law
